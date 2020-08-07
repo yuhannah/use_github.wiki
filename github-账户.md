@@ -27,3 +27,8 @@ User yuhannah
 ssh -T yuhannah.github.com
 yuhannah@github.com: Permission denied (publickey).
 ```
+
+```
+ssh-agent bash
+ssh-add ~/.ssh/id_rsa
+```
