@@ -34,3 +34,4 @@ ssh-add ~/.ssh/id_rsa
 ```
 
 在电脑-服务中，打开 OpenSSH Authentication Agent 为启动状态。
+permission denied (publickey)
