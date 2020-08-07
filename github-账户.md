@@ -1,13 +1,23 @@
-## 创建 github 账户
-在`C:/Users/xxx/.ssh/`目录下，用 github 账户的邮箱生成 ssh 密钥：
+## github 账户与 ssh-key 配置
+### 单账户
+在`C:/Users/xxx/.ssh/`目录下，打开 gitbash，用 github 账户的邮箱生成 ssh-key：
 ```
-ssh-keygen -t rsa -C "one@gmail.com"
+ssh-keygen -t rsa -C "userone@163.com"
 ```
-默认情况下，密钥名称为 id_rsa 和 id_rsa.pub。保存路径为`C：/Users/xxx/.ssh/`
-默认情况下，密码为空。
+默认情况下，密钥名称为 id_rsa 和 id_rsa.pub。保存路径为`C：/Users/xxx/.ssh/`。回车即可。
+默认情况下，密码为空。回车即可。
 创建密钥成功后，在上述路径下可以看到生成的两个文件。
+为了让 SSH 识别新的私钥，需将其添加到 SSH agent中 
+```
+ssh-agent bash # Could not open a connection to your authentication agent
+ssh-add id_rsa
+```
 用记事本打开公钥 id_rsa.pub ，将内容复制，在 github 账户的 setting/SSH 标签下，创建新的 ssh ，将拷贝的内容复制进去即可。
-
+验证：
+```
+ssh -T git@github.com
+```
+ 如果能正常访问即可
 ## 在同一台电脑的 git 上使用多个 github 账户
 创建新的账户的密钥时，修改默认名称，如：`id_rsa.yuhannah`，那么在上述路径下产生一对新的密钥。
 将新的密钥添加到新的 github 账户中。
