@@ -27,7 +27,7 @@ User yuhannah
 ssh -T yuhannah.github.com
 yuhannah@github.com: Permission denied (publickey).
 ```
-
+如果出现`Could not open a connection to your authentication agent`，按照以下顺序：
 ```
 ssh-agent bash
 ssh-add ~/.ssh/id_rsa
