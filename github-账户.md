@@ -35,3 +35,10 @@ ssh-add ~/.ssh/id_rsa
 
 在电脑-服务中，打开 OpenSSH Authentication Agent 为启动状态。
 permission denied (publickey)
+
+4.在git的工作目录中，设置本地的用户名和邮箱
+
+$ git config --local user.name "github用户名"
+$ git config --local user.email "注册邮箱"
+
+如果不设置用户名，则能正常提交，但提交的用户名会是global设置的用户名
