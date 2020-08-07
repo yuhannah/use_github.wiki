@@ -9,4 +9,21 @@ ssh-keygen -t rsa -C "one@gmail.com"
 用记事本打开公钥 id_rsa.pub ，将内容复制，在 github 账户的 setting/SSH 标签下，创建新的 ssh ，将拷贝的内容复制进去即可。
 
 ## 在同一台电脑的 git 上使用多个 github 账户
-创建新
+创建新的账户的密钥时，修改默认名称，如：`id_rsa.yuhannah`，那么在上述路径下产生一对新的密钥。
+将新的密钥添加到新的 github 账户中。
+在路径中添加 config 文件，内容如下：
+```
+# yuhannah(yuhuan0539@163.com)
+Host yuhannah.github.com
+HostName github.com
+PreferredAuthentications publickey
+IdentityFile ~/.ssh/id_rsa.yuhannah
+User yuhannah
+```
+用于配置 github 账户的密钥。
+问题：
+链接时出现：
+```
+ssh -T yuhannah.github.com
+yuhannah@github.com: Permission denied (publickey).
+```
