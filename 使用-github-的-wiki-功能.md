@@ -11,3 +11,6 @@ To https://github.com/yuhannah/use_github.git
 ```
 To https://github.com/yuhannah/use_github.wiki.git
 ```
+## 删除 wiki 的 page
+普通页面在编辑状态下，右侧有 delete 按钮，可以直接删除。
+标题为 "Home" 的页面在编辑状态右侧没有 delete 按钮，无法直接删除。将标题修改成其他内容保存后，再进入编辑状态，右侧出现 delete 按钮，才能直接删除。
